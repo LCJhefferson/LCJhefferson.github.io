@@ -1,264 +1,779 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flower Website</title>
-     <!--Font awesome cdn link-->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-     <!--custom css file link-->
-     <link rel="stylesheet" href="estilos/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Estudiantil de Soporte | EESPP César Abraham Vallejo Mendoza</title>
+  <meta name="description" content="Portal de Atención y Soporte Estudiantil de la EESPP CAVMA. Resuelve consultas académicas y gestiona tickets de soporte integrados con GLPI.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E3B8A'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 8.9L4.2 7 12 3.47 19.8 7 12 10.9zm-7 3.65v3.94l7 3.5 7-3.5v-3.94l-7 3.5-7-3.5z'/></svg>">
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1E3B8A',        /* Azul institucional primario */
+              navyDark: '#14275E',
+              cyan: '#0EA5E9',        /* Azul cyan acento */
+              cyanHover: '#0284C7',
+              cyanLight: '#E0F2FE',
+              bgLight: '#F8FAFC',     /* Fondo general suave */
+              surface: '#FFFFFF',
+              dark: '#0F172A',
+              muted: '#475569'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            'custom': '0 10px 25px -5px rgba(30, 59, 138, 0.08), 0 8px 10px -6px rgba(30, 59, 138, 0.04)',
+            'custom-hover': '0 20px 30px -10px rgba(14, 165, 233, 0.2), 0 10px 15px -5px rgba(30, 59, 138, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y transiciones suaves */
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1E3B8A 0%, #172554 60%, #0369A1 100%);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 25px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Animación de pulso suave para elementos activos */
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s infinite ease-in-out;
+    }
+  </style>
 </head>
+<body class="flex flex-col min-h-screen selection:bg-brand-cyan selection:text-white">
 
-<body>
-    <!--Header section starts-->
-    <header>
-        <input type="checkbox" name="" id="toggler">
-        <label for="toggler" class="fas fa-bars"></label>
-        <a href="#" class="logo">FlowerLover<span>.</span></a>
-        <nav class="navbar">
-            <a href="index.html">Hogar</a>
-            <a href="Productos.html">Productos</a>
-            <a href="Mosaico.html">Mosaico</a>
-            <a href="Contactos.html">Contactos</a>
+  <!-- ==================== TOP BAR INSTITUCIONAL ==================== -->
+  <div class="bg-brand-navyDark text-slate-300 text-xs py-2 px-4 border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-brand-cyan"></i>
+          <span>EESPP "César Abraham Vallejo Mendoza"</span>
+        </span>
+        <span class="flex items-center gap-2">
+          <i class="fa-regular fa-clock text-brand-cyan"></i>
+          <span>Mesa de Ayuda: Lun - Vie 8:00 AM - 6:00 PM</span>
+        </span>
+      </div>
+      <div class="flex items-center space-x-5">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Sistema GLPI En Línea
+        </span>
+        <span class="text-slate-500">|</span>
+        <a href="#contacto" class="hover:text-white transition-colors">Contacto Soporte</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. HEADER / NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200 transition-all duration-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Identidad Institucional / Logotipo -->
+        <a href="#inicio" class="flex items-center gap-3.5 group">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-navy to-brand-cyan flex items-center justify-center text-white shadow-md shadow-brand-navy/20 group-hover:scale-105 transition-transform duration-200">
+            <i class="fa-solid fa-shield-halved text-2xl"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg md:text-xl font-extrabold tracking-tight text-brand-navy group-hover:text-brand-cyan transition-colors">
+              EESPP CAVMA
+            </span>
+            <span class="text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Mesa de Ayuda e Integración GLPI
+            </span>
+          </div>
+        </a>
+
+        <!-- Menú de Navegación Desktop -->
+        <nav class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-700">
+          <a href="#inicio" class="px-3.5 py-2 rounded-lg text-brand-navy font-semibold hover:bg-slate-100 hover:text-brand-cyan transition-colors">
+            Inicio
+          </a>
+          <a href="#tramites" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
+            Trámites Académicos
+          </a>
+          <a href="#aula-virtual" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
+            Aula Virtual
+          </a>
+          <a href="#base-conocimiento" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
+            Base de Conocimiento
+          </a>
+          <a href="#soporte-tecnico" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
+            Soporte Técnico
+          </a>
         </nav>
-        <div class="icons">
-           <!--<a href="Favoritos.html" class="fas fa-heart"></a>-->
-            <a href="carrito.html" class="fas fa-shopping-cart"></a>
-            <a href="#" class="fas fa-user"></a>
+
+        <!-- Botón de Acción Directa & Botón Hamburguesa Móvil -->
+        <div class="flex items-center gap-3">
+          <button onclick="triggerBotpressChat()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-navy to-brand-cyan text-white text-sm font-semibold shadow-md hover:shadow-lg hover:from-brand-navyDark hover:to-brand-cyanHover transition-all transform active:scale-95">
+            <i class="fa-solid fa-comments"></i>
+            <span>Asistente Virtual</span>
+          </button>
+
+          <!-- Toggle Menú Móvil -->
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg text-slate-600 hover:text-brand-navy hover:bg-slate-100 transition-colors focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-semibold text-brand-navy bg-brand-cyanLight/30">
+        <i class="fa-solid fa-house text-brand-cyan"></i> Inicio
+      </a>
+      <a href="#tramites" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-file-invoice text-brand-cyan"></i> Trámites Académicos
+      </a>
+      <a href="#aula-virtual" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-chalkboard-user text-brand-cyan"></i> Aula Virtual
+      </a>
+      <a href="#base-conocimiento" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-book-bookmark text-brand-cyan"></i> Base de Conocimiento
+      </a>
+      <a href="#soporte-tecnico" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-headset text-brand-cyan"></i> Soporte Técnico
+      </a>
+      <div class="pt-3 border-t border-slate-100">
+        <button onclick="triggerBotpressChat()" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white font-semibold shadow-md active:bg-brand-navyDark">
+          <i class="fa-solid fa-comment-dots text-brand-cyan"></i>
+          <span>Abrir Asistente Botpress</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. SECCIÓN HERO (BIENVENIDA) ==================== -->
+  <section id="inicio" class="relative overflow-hidden hero-gradient text-white py-16 md:py-24 lg:py-28">
+    <!-- Patrón geométrico de fondo decorativo -->
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0EA5E9_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Contenido textual Hero -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <!-- Badge Estado / Institución -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-medium text-cyan-200">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
+            </span>
+            <span>Mesa de Ayuda Digital &bull; EESPP "César Abraham Vallejo Mendoza"</span>
+          </div>
+
+          <!-- Título Principal -->
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
+            Portal de Atención y <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-sky-300 to-white">
+              Soporte Estudiantil
+            </span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-base sm:text-lg md:text-xl text-slate-200 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Resuelve tus consultas académicas o genera tickets de soporte en tiempo real con nuestro asistente virtual conectado a GLPI.
+          </p>
+
+          <!-- Botones CTA y Acciones -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             
+            <!-- Botón CTA Requerido -->
+            <button onclick="triggerBotpressChat()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand-cyan hover:bg-brand-cyanHover text-white text-base font-bold shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+              <i class="fa-solid fa-comments text-lg animate-pulse-subtle"></i>
+              <span>Iniciar Chat de Soporte</span>
+            </button>
+
+            <!-- Botón Secundario GLPI -->
+            <a href="#accesos-rapidos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-base font-semibold border border-white/20 backdrop-blur-md transition-all duration-200">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+              <span>Consultar Servicios</span>
+            </a>
+
+          </div>
+
+          <!-- Métricas de Confianza / Disponibilidad -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+            <div class="text-center lg:text-left">
+              <div class="text-2xl md:text-3xl font-extrabold text-white">24/7</div>
+              <div class="text-xs text-slate-300">Atención Virtual</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="text-2xl md:text-3xl font-extrabold text-brand-cyan">GLPI</div>
+              <div class="text-xs text-slate-300">Gestión de Tickets</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="text-2xl md:text-3xl font-extrabold text-emerald-400">100%</div>
+              <div class="text-xs text-slate-300">Digital y Seguro</div>
+            </div>
+          </div>
+
         </div>
-    </header>
-     <!--Header section ends-->
 
+        <!-- Tarjeta Interactiva / Visualizador en Hero -->
+        <div class="lg:col-span-5 hidden lg:block">
+          <div class="relative mx-auto max-w-md">
+            
+            <!-- Tarjeta flotante simulando ticket y bot -->
+            <div class="rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-6 shadow-2xl text-white space-y-5">
+              
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-brand-cyan flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-robot"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm">Asistente Virtual CAVMA</h3>
+                    <p class="text-xs text-cyan-200 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Conectado a Mesa GLPI
+                    </p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-white/15 text-white">
+                  v5.0 Webchat
+                </span>
+              </div>
 
-     <!--Home section starts-->
-     <section class="home" id="home">
-        <div class="content">
-            <h3>Flores Eternas</h3>
-            <span>¨Eternal¨ & Hermosas Flores</span>
-            <p>
-               <p>
-                    Nuestras flores artificiales están
-                    diseñadas para conservar su encanto . 
-                    ofrecen belleza duradera sin marchitarse. 
-                    Ideales para decorar espacios o regalar un detalle único.
-                </p>
+              <!-- Simulación de conversación -->
+              <div class="space-y-3 text-xs">
+                <div class="bg-white/15 p-3 rounded-2xl rounded-tl-sm max-w-[85%] text-slate-100">
+                  👋 ¡Hola! Soy el asistente oficial del portal estudiantil de la EESPP CAVMA. ¿En qué podemos ayudarte hoy?
+                </div>
+                <div class="bg-brand-cyan/40 border border-brand-cyan/30 p-3 rounded-2xl rounded-tr-sm ml-auto max-w-[85%] text-right text-white">
+                  Necesito restablecer mi contraseña del Aula Virtual y consultar mi ticket.
+                </div>
+                <div class="bg-white/15 p-3 rounded-2xl rounded-tl-sm max-w-[85%] text-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-ticket text-brand-cyan"></i>
+                  <span>Generando ticket en el sistema GLPI en tiempo real...</span>
+                </div>
+              </div>
 
+              <!-- Mini botón trigger dentro de la tarjeta -->
+              <button onclick="triggerBotpressChat()" class="w-full py-3 px-4 rounded-xl bg-white text-brand-navy font-bold text-xs uppercase tracking-wider hover:bg-slate-100 flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-solid fa-paper-plane text-brand-cyan"></i> Probar en vivo
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. TARJETAS DE ACCESOS RÁPIDOS ==================== -->
+  <section id="accesos-rapidos" class="py-16 md:py-24 bg-brand-bgLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de la sección -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-cyan bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
+          Atención Inmediata
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
+          Accesos Rápidos de Autoayuda
+        </h2>
+        <p class="mt-3 text-base text-slate-600 font-body">
+          Selecciona el servicio que requieres para gestionar tus trámites, resolver incidencias técnicas o consultar normativas vigentes.
+        </p>
+      </div>
+
+      <!-- GRID DE 4 COLUMNAS REQUERIDO -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        
+        <!-- Tarjeta 1: Restablecimiento de Contraseñas -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
+              Restablecimiento de Contraseñas
+            </h3>
+            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+              Recupera o actualiza el acceso a tu cuenta del Aula Virtual institucional y correo electrónico corporativo.
             </p>
-            <a href="#products" class="btn">Favoritos</a>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="triggerBotpressChat('Restablecer contraseña')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
+              <span>Recuperar acceso</span>
+              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
         </div>
-     </section>
 
-
-    <!--Home section ends-->
-
-
-  <!--About section starts-->
-<section class="about" id="about">
-    <h1 class="heading"><span>Sobre</span>Nosotros</h1>
-    <div class="row">
-
-     <!--<div class="video-container">
-            <video src="------------------.mp4" loop autoplay muted></video>
-            <h3>best flowers sellers</h3>
-        </div>
-       -->
-
-        <div class="content">
-            <h3>why choose us?</h3>
-            <p>//descripcion aqui</p>
-            <p>//descripcion aqui
-                //descripcion aqui
-                //descripcion aqui
-                //descripcion aqui
+        <!-- Tarjeta 2: Consultas de Horarios y Aulas -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
+              Consultas de Horarios y Aulas
+            </h3>
+            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+              Verifica los horarios de clases por especialidad, distribución de pabellones, aulas físicas y enlaces de sesiones virtuales.
             </p>
-            <a href="#" class="btn">Más Información</a>
-
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="triggerBotpressChat('Consultar horarios y aulas')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
+              <span>Ver distribución</span>
+              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
         </div>
-    </div>
-</section>
 
-  <!--About section ends-->
-
-<!--icons section starts-->
-
-<section class="icons-container">
-    <div class="icons">
-        <img src="----------------------" alt="">
-        <div class="info">
-            <h3>Entrega gratuita</h3>
-            <span>en todos los pedidos</span>
+        <!-- Tarjeta 3: Seguimiento de Tickets de Soporte GLPI -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-ticket-simple"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
+              Seguimiento de Tickets GLPI
+            </h3>
+            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+              Monitorea en tiempo real el progreso de tus solicitudes, incidencias técnicas y tickets reportados a la mesa de ayuda.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="triggerBotpressChat('Estado de mi ticket GLPI')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
+              <span>Rastrear ticket</span>
+              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
         </div>
-    </div>
 
-    <div class="icons">
-        <img src="im-------------------3.png" alt="">
-        <div class="info">
-            <h3>Oferta y obsequios</h3>
-            <span>en todos los pedidos</span>
+        <!-- Tarjeta 4: Reglamento y Guías Académicas -->
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
+              Reglamento y Guías
+            </h3>
+            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+              Descarga directivas institucionales, manual del estudiante, procesos de matrícula y guías de uso de herramientas digitales.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="triggerBotpressChat('Reglamento y guías')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
+              <span>Explorar guías</span>
+              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
         </div>
-    </div>
 
-    <div class="icons">
-        <img src="ima------------------.png" alt="">
-        <div class="info">
-            <h3>pagos rapidos</h3>
-            <span>por yape</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN: CÓMO FUNCIONA LA INTEGRACIÓN GLPI ==================== -->
+  <section id="soporte-tecnico" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-navy bg-slate-100 px-3 py-1 rounded-full">
+            Ecosistema Tecnológico
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
+            Gestión Inteligente de Incidencias con GLPI
+          </h2>
+          <p class="mt-4 text-base text-slate-600 font-body leading-relaxed">
+            Nuestro portal unifica el poder de un asistente virtual conversacional con la robustez del sistema de Mesa de Ayuda <strong>GLPI (Gestionnaire Libre de Parc Informatique)</strong>, garantizando que cada solicitud reciba atención formal y trazable.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-sky-100 text-brand-cyan flex items-center justify-center shrink-0 font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Interactúa con el Asistente</h4>
+                <p class="text-sm text-slate-600 font-body">Inicia una conversación para resolver dudas frecuentes al instante mediante inteligencia artificial.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-navy flex items-center justify-center shrink-0 font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Creación Automática de Tickets</h4>
+                <p class="text-sm text-slate-600 font-body">Si el caso requiere intervención humana, se genera un ticket oficial en GLPI con tu código de estudiante.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Resolución y Notificación</h4>
+                <p class="text-sm text-slate-600 font-body">El equipo de soporte atiende tu solicitud y recibes actualizaciones sobre el estado de tu caso.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <button onclick="triggerBotpressChat()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navyDark transition-colors">
+              <i class="fa-solid fa-headset text-brand-cyan"></i>
+              <span>Contactar con la Mesa Técnica</span>
+            </button>
+          </div>
         </div>
-    </div>
-</section>
 
-<!--icons section ends-->
+        <!-- Ilustración de Integración / Estado de Servicios -->
+        <div class="bg-brand-bgLight p-8 rounded-3xl border border-slate-200">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-bold text-brand-navy text-lg">Estado de Infraestructura Digital</h3>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Operativo
+            </span>
+          </div>
 
-<!--Products section stars-->
-
-<section class="products" id="products">
-    <h1 class="heading">latest <span>products</span></h1>
-    <div class="box-container">
-        <div class="box">
-            <span class="discount">-10%</span>
-            <div class="image">
-                <img src="images/Flower/img-1.jpg" alt="">
-                <div class="icons">
-                    <!--<a href="#" class="fas fa-heart"></a>-->
-                    <a href="#" class="cart-btn">Añadir</a>
-                    <a href="#" class="fas fa-share"></a>
+          <div class="space-y-4">
+            
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-server text-brand-cyan text-xl"></i>
+                <div>
+                  <h5 class="text-sm font-bold text-slate-900">Servidor GLPI Helpdesk</h5>
+                  <p class="text-xs text-slate-500">Mesa de partes virtual y tickets TI</p>
                 </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
             </div>
-            <div class="content">
-                <h3>Flower pot</h3>
-                <div class="price">S/1799 <span>1599</span></div>
-            </div>
-        </div>
 
-        <div class="box">
-            <span class="discount">-15%</span>
-            <div class="image">
-                <img src="images/Flower/img-2.jpg" alt="">
-                <div class="icons">
-                    <!--<a href="#" class="fas fa-heart"></a>-->
-                    <a href="#" class="cart-btn">Añadir</a>
-                    <a href="#" class="fas fa-share"></a>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-graduation-cap text-brand-navy text-xl"></i>
+                <div>
+                  <h5 class="text-sm font-bold text-slate-900">Aula Virtual (Moodle / LMS)</h5>
+                  <p class="text-xs text-slate-500">Acceso a cursos y evaluaciones</p>
                 </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
             </div>
-            <div class="content">
-                <h3>Flower pot</h3>
-                <div class="price">S/1799 <span>1599</span></div>
-            </div>
-        </div>
 
-        <div class="box">
-            <span class="discount">-5%</span>
-            <div class="image">
-                <img src="images/Flower/img-3.jpg" alt="">
-                <div class="icons">
-                 <!--<a href="#" class="fas fa-heart"></a>-->
-                    <a href="#" class="cart-btn">Añadir</a>
-                    <a href="#" class="fas fa-share"></a>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-indigo-500 text-xl"></i>
+                <div>
+                  <h5 class="text-sm font-bold text-slate-900">Correo Institucional CAVMA</h5>
+                  <p class="text-xs text-slate-500">Cuentas @eesppvallejomendoza.edu.pe</p>
                 </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
             </div>
-            <div class="content">
-                <h3>Flower pot</h3>
-                <div class="price">S/1799 <span>1599</span></div>
-            </div>
-        </div>
 
-        <div class="box">
-            <span class="discount">-20%</span>
-            <div class="image">
-                <img src="images/Flower/img-4.jpg" alt="">
-                <div class="icons">
-                 <!--<a href="#" class="fas fa-heart"></a>-->
-                    <a href="#" class="cart-btn">Añadir</a>
-                    <a href="#" class="fas fa-share"></a>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-comments text-amber-500 text-xl"></i>
+                <div>
+                  <h5 class="text-sm font-bold text-slate-900">Asistente Botpress Cloud</h5>
+                  <p class="text-xs text-slate-500">Atención automatizada 24 horas</p>
                 </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Activo</span>
             </div>
-            <div class="content">
-                <h3>Flower pot</h3>
-                <div class="price">S/1799 <span>1599</span></div>
-            </div>
+
+          </div>
+
+          <p class="mt-5 text-xs text-slate-400 text-center">
+            Última verificación de sincronización de servicios: En tiempo real.
+          </p>
         </div>
 
+      </div>
 
-        <div class="box">
-            <span class="discount">-5%</span>
-            <div class="image">
-                <img src="images/Flower/color.jpg" alt="">
-                <div class="icons">
-                  <!--<a href="#" class="fas fa-heart"></a>-->
-                    <a href="#" class="cart-btn">Añadir</a>
-                    <a href="#" class="fas fa-share"></a>
-                </div>
-            </div>
-            <div class="content">
-                <h3>Flower pot</h3>
-                <div class="price">S/1799 <span>1599</span></div>
-            </div>
-        </div>
     </div>
-</section>
-<!--Products section ends-->
+  </section>
 
+  <!-- ==================== SECCIÓN: BASE DE CONOCIMIENTO / PREGUNTAS FRECUENTES ==================== -->
+  <section id="base-conocimiento" class="py-16 md:py-24 bg-brand-bgLight">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-12">
+        <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-cyan bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
+          Base de Conocimiento
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
+          Preguntas Frecuentes
+        </h2>
+        <p class="mt-2 text-slate-600 text-base font-body">
+          Encuentra respuestas rápidas a las consultas más habituales de la comunidad educativa.
+        </p>
+      </div>
 
+      <!-- Acordeón de FAQs -->
+      <div class="space-y-4">
+        
+        <!-- FAQ 1 -->
+        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" open>
+          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
+            <span class="flex items-center gap-3">
+              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
+              ¿Cómo ingreso por primera vez a mi Aula Virtual o correo institucional?
+            </span>
+            <span class="transition-transform group-open:rotate-180 text-slate-400">
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
+            Tu usuario institucional corresponde a tu código de matrícula o DNI asignado por la institución, seguido del dominio oficial. La clave temporal es enviada a tu correo personal registrado durante el proceso de admisión. Si no la recibiste, puedes usar la opción de <strong>Restablecimiento de Contraseñas</strong> o escribir al asistente virtual para que genere tu ticket en GLPI.
+          </div>
+        </details>
 
-<!--contact section starts-->
+        <!-- FAQ 2 -->
+        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
+            <span class="flex items-center gap-3">
+              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
+              ¿Cómo puedo realizar seguimiento a un ticket de soporte registrado en GLPI?
+            </span>
+            <span class="transition-transform group-open:rotate-180 text-slate-400">
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
+            Cada vez que registras una solicitud mediante el asistente o el formulario de soporte, se genera un <strong>Número de Ticket (ID)</strong>. Puedes consultar el estado en la tarjeta de <em>Seguimiento de Tickets GLPI</em> o simplemente indicándole al chatbot tu número de caso o DNI.
+          </div>
+        </details>
 
+        <!-- FAQ 3 -->
+        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
+            <span class="flex items-center gap-3">
+              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
+              ¿Cuáles son los plazos habituales de respuesta para trámites académicos?
+            </span>
+            <span class="transition-transform group-open:rotate-180 text-slate-400">
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
+            Las consultas informativas son resueltas de inmediato por el asistente digital. Los trámites académicos formales (constancias, convalidaciones, rectificación de matrícula) tienen un tiempo de atención de entre 24 a 72 horas hábiles a través de la secretaría académica y la mesa de soporte.
+          </div>
+        </details>
 
+        <!-- FAQ 4 -->
+        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
+            <span class="flex items-center gap-3">
+              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
+              ¿Qué debo hacer si no puedo visualizar mis cursos en el Aula Virtual?
+            </span>
+            <span class="transition-transform group-open:rotate-180 text-slate-400">
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
+            Verifica primero si tu matrícula se encuentra debidamente ratificada en el sistema académico. Si ya está confirmada y persiste el inconveniente, abre el chat de soporte para sincronizar tu usuario con la base de datos de GLPI y el administrador de plataforma habilitará tus asignaturas.
+          </div>
+        </details>
 
+      </div>
 
-
-
-
-
-
-
-
-
-<!--contact section ends-->
-
-
-
-
-<!--Sección del pie de página comienza-->
-<section class="footer">
-    <div class="box-container">
-        <div class="box">
-            <h3>Enlaces rápidos</h3>
-            <a href="index.html">Inicio</a>
-            <a href="Productos.html">Productos</a>
-            <a href="Mosaico.html">Mosaico</a>
-            <a href="Contactos.html">Contacto</a>
-        </div>
-        <div class="box">
-            <h3>Enlaces extra</h3>
-            <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook"></i></a>
-            <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://wa.me/qr/"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-        <div class="box">
-            <h3>Ubicaciones</h3>
-            <a href="#">Chiclayo</a>
-        </div>
-
-        <div class="box">
-            <h3>Información de contacto</h3>
-            <a href="#">+51 987654321</a>
-            <a href="#">AmigaDeAndy@gmail.com</a>
-            <a href="#">Ubicacion</a>
-            <!--  <img src="https://flowerfusion.netlify.app/images/payment.png" alt="">-->
-        </div>
     </div>
-    <div class="credit">
-        <!--&copy; Creado por <span> Amdad Islam Eshan </span>-->
+  </section>
+
+  <!-- ==================== BANNER CTA DE SOPORTE ==================== -->
+  <section class="py-12 bg-gradient-to-r from-brand-navy to-brand-navyDark text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-2xl font-bold tracking-tight">¿Tienes un caso urgente que reportar?</h3>
+        <p class="text-slate-300 text-sm mt-1">El asistente virtual está en línea listo para atenderte y generar tu ticket GLPI de inmediato.</p>
+      </div>
+      <button onclick="triggerBotpressChat()" class="px-7 py-3.5 rounded-xl bg-brand-cyan hover:bg-brand-cyanHover text-white font-bold text-sm shadow-lg hover:shadow-cyan-500/40 transition-all shrink-0">
+        <i class="fa-solid fa-bolt mr-2"></i> Abrir Asistente Ahora
+      </button>
     </div>
-</section>
-<!--Sección del pie de página termina-->
+  </section>
 
+  <!-- ==================== FOOTER INSTITUCIONAL ==================== -->
+  <footer id="contacto" class="bg-slate-900 text-slate-400 text-sm border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Columna 1: Datos Institucionales -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center text-brand-cyan font-bold text-lg border border-brand-cyan/30">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-base">EESPP CAVMA</div>
+              <div class="text-[11px] text-slate-400 uppercase">Educación Superior Pedagógica</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Escuela de Educación Superior Pedagógica Pública "César Abraham Vallejo Mendoza". Formando docentes líderes, innovadores y con vocación transformadora.
+          </p>
+        </div>
 
+        <!-- Columna 2: Enlaces Rápidos -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Enlaces del Portal</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#inicio" class="hover:text-brand-cyan transition-colors">Inicio</a></li>
+            <li><a href="#tramites" class="hover:text-brand-cyan transition-colors">Trámites Académicos</a></li>
+            <li><a href="#aula-virtual" class="hover:text-brand-cyan transition-colors">Aula Virtual</a></li>
+            <li><a href="#base-conocimiento" class="hover:text-brand-cyan transition-colors">Base de Conocimiento</a></li>
+            <li><a href="#soporte-tecnico" class="hover:text-brand-cyan transition-colors">Mesa de Ayuda GLPI</a></li>
+          </ul>
+        </div>
 
-<script src="JavaScript/index.js"></script>
+        <!-- Columna 3: Servicios Estudiantiles -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Servicios y Soporte</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Restablecer Contraseña</a></li>
+            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Consultar Horarios</a></li>
+            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Seguimiento de Tickets</a></li>
+            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Reglamentos Académicos</a></li>
+            <li><a href="javascript:void(0)" onclick="triggerBotpressChat()" class="text-brand-cyan hover:underline font-semibold">Iniciar Chatbot GLPI</a></li>
+          </ul>
+        </div>
 
+        <!-- Columna 4: Contacto y Ubicación -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Contacto & Mesa de Ayuda</h4>
+          <div class="space-y-2.5 text-xs text-slate-400">
+            <p class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot text-brand-cyan mt-0.5"></i>
+              <span>Sede Central Institucional, La Libertad, Perú.</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-brand-cyan"></i>
+              <span>soporte@eesppvallejomendoza.edu.pe</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-headset text-brand-cyan"></i>
+              <span>Mesa GLPI: Lun - Vie 8:00 AM - 6:00 PM</span>
+            </p>
+            <p class="flex items-center gap-2 text-emerald-400 font-semibold pt-1">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Chatbot 24/7 Disponible</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 EESPP "César Abraham Vallejo Mendoza". Todos los derechos reservados.</p>
+        <p class="flex items-center gap-2">
+          <span>Integración Oficial Mesa de Ayuda GLPI & Botpress</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT PARA INTERACCIÓN UI (Menú móvil y apertura del widget Botpress) -->
+  <script>
+    // Menú móvil toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        if (isHidden) {
+          menuIcon.classList.replace('fa-xmark', 'fa-bars');
+        } else {
+          menuIcon.classList.replace('fa-bars', 'fa-xmark');
+        }
+      });
+
+      // Cerrar menú al hacer clic en cualquier enlace
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.classList.replace('fa-xmark', 'fa-bars');
+        });
+      });
+    }
+
+    // Función para invocar el chat de Botpress desde botones CTA
+    function triggerBotpressChat(initialMessage) {
+      try {
+        if (window.botpress && typeof window.botpress.open === 'function') {
+          window.botpress.open();
+          if (initialMessage && typeof window.botpress.sendMessage === 'function') {
+            window.botpress.sendMessage(initialMessage);
+          }
+        } else {
+          // Si el widget aún está cargando o es inyectado por iframe, buscamos el disparador
+          const botpressTrigger = document.querySelector('.bp-widget-widget, [aria-label="Open Webchat"], #bp-webchat-container, iframe[id*="bp"]');
+          if (botpressTrigger) {
+            botpressTrigger.click();
+          } else {
+            console.info("El widget interactivo de Botpress se está inicializando...");
+          }
+        }
+      } catch (e) {
+        console.warn("Apertura de Botpress asistida:", e);
+      }
+    }
+  </script>
+
+  <!-- ==================== 5. INTEGRACIÓN DEL CHATBOT (OBLIGATORIO) ==================== -->
+  <!-- Integración Botpress Webchat -->
+  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+  <script src="https://files.bpcontent.cloud/2026/09/20/04/20260920044037-UUV16TPH.js" defer></script>
 </body>
 </html>
