@@ -1,779 +1,397 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Estudiantil de Soporte | EESPP César Abraham Vallejo Mendoza</title>
-  <meta name="description" content="Portal de Atención y Soporte Estudiantil de la EESPP CAVMA. Resuelve consultas académicas y gestiona tickets de soporte integrados con GLPI.">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E3B8A'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 8.9L4.2 7 12 3.47 19.8 7 12 10.9zm-7 3.65v3.94l7 3.5 7-3.5v-3.94l-7 3.5-7-3.5z'/></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zass (DocuDocente) · App para docentes</title>
+<meta name="description" content="Zass reúne tus cursos, notas y evidencias en el celular y genera tus informes en Word, Excel y PDF. Funciona sin internet.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0e0e10; --line:#242428; --txt:#f4f4f5; --mut:#9a9aa3;
+  --blue:#3b82f6; --ok:#22c55e; --bad:#e11d48; --amber:#f59e0b;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.disp{font-weight:900;font-style:italic;letter-spacing:-.045em;line-height:.95}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60}
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+/* header */
+header{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(5,5,5,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:28px;transform:skewX(-6deg)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mut)}
+.nav ul a:hover{color:var(--txt)}
 
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+/* buttons */
+.mag{display:inline-block;will-change:transform}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border-radius:999px;font-weight:600;font-size:17px;background:#fff;color:#050505;transition:background .2s,box-shadow .3s;will-change:transform}
+.btn:hover{box-shadow:0 0 0 8px rgba(255,255,255,.1),0 20px 60px -10px rgba(59,130,246,.55)}
+.btn svg{width:20px;height:20px}
+.btn.sm{padding:11px 22px;font-size:14px}
+.ghost{display:inline-flex;padding:18px 28px;border-radius:999px;border:1px solid var(--line);font-weight:500;color:var(--txt);transition:border-color .2s,background .2s}
+.ghost:hover{border-color:#55555c;background:rgba(255,255,255,.04)}
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              navy: '#1E3B8A',        /* Azul institucional primario */
-              navyDark: '#14275E',
-              cyan: '#0EA5E9',        /* Azul cyan acento */
-              cyanHover: '#0284C7',
-              cyanLight: '#E0F2FE',
-              bgLight: '#F8FAFC',     /* Fondo general suave */
-              surface: '#FFFFFF',
-              dark: '#0F172A',
-              muted: '#475569'
-            }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-            body: ['Inter', 'sans-serif']
-          },
-          boxShadow: {
-            'custom': '0 10px 25px -5px rgba(30, 59, 138, 0.08), 0 8px 10px -6px rgba(30, 59, 138, 0.04)',
-            'custom-hover': '0 20px 30px -10px rgba(14, 165, 233, 0.2), 0 10px 15px -5px rgba(30, 59, 138, 0.08)'
-          }
-        }
-      }
-    }
-  </script>
+/* hero */
+.hero{position:relative;padding:70px 0 110px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:760px;height:760px;left:var(--mx,70%);top:var(--my,30%);translate:-50% -50%;background:radial-gradient(circle,rgba(59,130,246,.22),transparent 62%);pointer-events:none;transition:left .6s ease-out,top .6s ease-out}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+h1{font-size:clamp(46px,7.4vw,102px)}
+.lead{margin:30px 0 40px;max-width:540px;font-size:19px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.fine{margin-top:22px;font-size:13px;color:var(--mut)}
+.in{opacity:0;transform:translateY(26px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.in:nth-child(2){animation-delay:.12s}.in:nth-child(3){animation-delay:.24s}.in:nth-child(4){animation-delay:.36s}
+@keyframes in{to{opacity:1;transform:none}}
 
-  <style>
-    /* Estilos base y transiciones suaves */
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+/* phone */
+.ph{position:relative;width:292px;aspect-ratio:9/18.6;margin-inline:auto;border-radius:46px;padding:9px;background:#18181b;box-shadow:0 0 0 1.5px #3a3a40,0 50px 90px -20px rgba(0,0,0,.9),0 0 120px -30px rgba(59,130,246,.5)}
+.ph::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:78px;height:20px;background:#050505;border-radius:99px;z-index:5}
+.hero .ph{transform:rotate(5deg);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(5deg) translateY(-14px)}}
+.scrn{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#f4f4f4;color:#0a0a0a}
+.scr{position:absolute;inset:0;padding:46px 15px 0;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;pointer-events:none}
+.scr.on{opacity:1;transform:none}
+.st{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-.04em;line-height:1}
+.sub{font-size:11px;color:#777;margin:5px 0 12px}
+.search{background:#fff;border:1px solid #e4e4e4;border-radius:99px;padding:9px 14px;font-size:11px;color:#888;margin-bottom:10px}
+.cc{position:relative;background:#fff;border:1px solid #ececec;border-radius:18px;padding:11px 74px 11px 13px;margin-bottom:8px}
+.cc b{display:block;font-size:12px;line-height:1.25}
+.cc i{font-style:normal;font-size:10px;color:#888}
+.cc u{position:absolute;right:10px;top:50%;translate:0 -50%;display:flex;gap:4px}
+.cc u s{width:19px;height:19px;border-radius:50%;background:#f0f0f0}
+.cc u s:last-child{background:#fde8ea}
+.fab{position:absolute;right:14px;bottom:62px;background:#0a0a0a;color:#fff;border-radius:99px;padding:11px 17px;font-size:12px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:50px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:#888}
+.tabs .a{color:#2563eb;font-weight:700}
+.h2s{font-weight:800;font-size:17px;margin-bottom:2px}
+.chart{display:flex;align-items:center;gap:14px;margin:14px 0}
+.donut{position:relative;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--ok) 0 60%,var(--bad) 60% 100%)}
+.donut::after{content:"";position:absolute;inset:25px;border-radius:50%;background:#f4f4f4}
+.donut span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:13px;font-weight:800;text-align:center;line-height:1.1}
+.pill{display:inline-block;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;margin-bottom:6px}
+.pill.g{background:var(--ok);color:#fff}.pill.r{background:#fde8ea;color:var(--bad)}
+.bar{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ok) 60%,var(--bad) 60%);margin:6px 0}
+.row2{display:flex;justify-content:space-between;font-size:10px;color:#888}
+.field{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;margin-top:8px;font-size:11px}
+.field b{font-weight:700}
+.warn{margin-top:10px;background:#fff7e6;border:1px solid #fcd9a0;color:#92580a;border-radius:12px;padding:9px 11px;font-size:10.5px;line-height:1.4}
+.chips{display:flex;gap:6px;margin:10px 0}
+.chips span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:#fff;border:1px solid #e4e4e4;font-size:11px;font-weight:700}
+.blk{position:absolute;left:15px;right:15px;bottom:18px;background:#0a0a0a;color:#fff;border-radius:99px;padding:13px;text-align:center;font-size:12.5px;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.prog{height:6px;border-radius:9px;background:#e4e4e4;overflow:hidden;margin-top:7px}
+.prog i{display:block;height:100%;width:40%;background:var(--blue);border-radius:9px;animation:sync 2.4s ease-in-out infinite}
+@keyframes sync{0%{width:8%}100%{width:96%}}
 
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:clamp(30px,4vw,46px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.05}
+.stat span{font-size:14px;color:var(--mut)}
 
-    .hero-gradient {
-      background: linear-gradient(135deg, #1E3B8A 0%, #172554 60%, #0369A1 100%);
-    }
+/* sticky scroll */
+.feat{padding:120px 0 40px}
+.feat>.wrap>h2,.sec h2{font-size:clamp(36px,5.4vw,70px);max-width:820px}
+.sticky{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:70px}
+.stick{position:sticky;top:calc(50vh - 290px);height:max-content;align-self:start}
+.steps{padding-bottom:12vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:16px}
+.step p{color:var(--mut);font-size:17px;max-width:470px}
+.step ul{margin:20px 0 0;padding-left:18px;color:var(--txt);font-size:15px;max-width:470px}
+.step li{margin-bottom:8px}.step li::marker{color:var(--blue)}
+.mphone{display:none}
 
-    .glow-cyan {
-      box-shadow: 0 0 25px rgba(14, 165, 233, 0.35);
-    }
+/* ledger */
+.sec{padding:110px 0}
+.ledger{margin-top:56px;border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:28px 0;border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.lrow:hover{background:linear-gradient(90deg,rgba(59,130,246,.07),transparent);padding-left:14px}
+.lrow h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.lrow p{color:var(--mut);max-width:560px}
 
-    /* Animación de pulso suave para elementos activos */
-    @keyframes pulse-subtle {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.05); opacity: 0.9; }
-    }
-    .animate-pulse-subtle {
-      animation: pulse-subtle 3s infinite ease-in-out;
-    }
-  </style>
+/* install */
+.inst{background:var(--bg2);border-block:1px solid var(--line)}
+.isteps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px}
+.is{padding:0 34px 0 0}
+.is+.is{padding-left:34px;border-left:1px solid var(--line)}
+.is h3{font-size:21px;margin:14px 0 8px}
+.is p{color:var(--mut);font-size:15px}
+.n{font-weight:900;font-style:italic;font-size:54px;letter-spacing:-.05em;color:var(--blue);line-height:1}
+
+/* final */
+.final{padding:150px 0;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:900px;height:500px;background:radial-gradient(ellipse,rgba(59,130,246,.2),transparent 65%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(40px,7vw,96px);margin-bottom:40px}
+footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{max-width:620px}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero .wrap,.sticky,.lrow,.isteps{grid-template-columns:1fr}
+  .hero{padding-top:30px}
+  .hero .ph{margin-top:30px}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}
+  .stick{display:none}
+  .step{min-height:0;opacity:1;padding:50px 0}
+  .mphone{display:block;margin-top:34px;height:auto}
+  .mphone .ph{transform:scale(.92)}
+  .is{padding:0 0 34px!important;border-left:0!important}
+  .is+.is{border-top:1px solid var(--line);padding-top:34px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .in{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="flex flex-col min-h-screen selection:bg-brand-cyan selection:text-white">
+<body>
+<div class="progress" id="progress"></div>
 
-  <!-- ==================== TOP BAR INSTITUCIONAL ==================== -->
-  <div class="bg-brand-navyDark text-slate-300 text-xs py-2 px-4 border-b border-white/10 hidden md:block">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <div class="flex items-center space-x-6">
-        <span class="flex items-center gap-2">
-          <i class="fa-solid fa-graduation-cap text-brand-cyan"></i>
-          <span>EESPP "César Abraham Vallejo Mendoza"</span>
-        </span>
-        <span class="flex items-center gap-2">
-          <i class="fa-regular fa-clock text-brand-cyan"></i>
-          <span>Mesa de Ayuda: Lun - Vie 8:00 AM - 6:00 PM</span>
-        </span>
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo disp" aria-label="Zass, inicio">ZASS</a>
+    <ul>
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#incluye">Qué incluye</a></li>
+      <li><a href="#instalar">Instalación</a></li>
+    </ul>
+    <span class="mag"><a class="btn sm dl" href="#" target="_blank" rel="noopener">Descargar</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="disp in">El informe de unidad, listo en minutos.</h1>
+      <p class="lead in">Zass reúne tus cursos, evidencias y notas en el celular y arma el informe en Word, Excel o PDF. Funciona sin internet y se respalda en la nube cuando vuelve la señal.</p>
+      <div class="cta in">
+        <span class="mag"><a class="btn dl" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          Descargar Zass para Android</a></span>
+        <a class="ghost" href="#funciones">Ver cómo funciona</a>
       </div>
-      <div class="flex items-center space-x-5">
-        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          Sistema GLPI En Línea
-        </span>
-        <span class="text-slate-500">|</span>
-        <a href="#contacto" class="hover:text-white transition-colors">Contacto Soporte</a>
+      <p class="fine in">Hecha para docentes de la UNTRM. Instalación directa del APK, sin tienda de apps.</p>
+    </div>
+    <div class="ph in" aria-hidden="true"><div class="scrn"><div class="scr on" id="heroScr"></div></div></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>3 a 7 h</b><span>es lo que costaba redactar cada informe a mano</span></div>
+    <div class="stat"><b>3 unidades</b><span>por curso, con evidencias y notas separadas</span></div>
+    <div class="stat"><b>Word, Excel, PDF</b><span>para exportar y compartir desde el celular</span></div>
+    <div class="stat"><b>Sin internet</b><span>los datos viven primero en tu teléfono</span></div>
+  </div>
+</div>
+
+<section class="feat" id="funciones">
+  <div class="wrap">
+    <h2 class="disp">Del curso al informe, sin salir de la app.</h2>
+    <div class="sticky">
+      <div class="stick"><div class="ph" aria-hidden="true"><div class="scrn" id="stage">
+
+        <div class="scr on" data-s="0">
+          <div class="st">Mis cursos</div><div class="sub">4 cursos registrados</div>
+          <div class="search">Buscar curso</div>
+          <div class="cc"><b>Gestión de Servicios de TI</b><i>VIII ciclo · 2026-II · GST-82</i><u><s></s><s></s><s></s></u></div>
+          <div class="cc"><b>Estándares Internacionales de Gestión</b><i>VIII ciclo · 2026-II · EIG-14</i><u><s></s><s></s><s></s></u></div>
+          <div class="cc"><b>Programación Web II</b><i>V ciclo · 2026-II · PAW-12</i><u><s></s><s></s><s></s></u></div>
+          <div class="cc"><b>Programación de Apps Móviles</b><i>VI ciclo · 2026-II · INF-21</i><u><s></s><s></s><s></s></u></div>
+          <div class="fab">+ Nuevo curso</div>
+          <div class="tabs"><span>Extracurr.</span><span class="a">Curso</span><span>Informes</span><span>Plantillas</span></div>
+        </div>
+
+        <div class="scr" data-s="1">
+          <div class="h2s">Notas y estadísticas</div><div class="sub">Curso: Programación de Apps · Unidad 1</div>
+          <div class="chart"><div class="donut"><span>30<br>notas</span></div>
+            <div><span class="pill g">Aprobados 60 %</span><br><span class="pill r">Desaprobados 40 %</span></div></div>
+          <div class="bar"></div><div class="row2"><span>18 aprobados</span><span>12 desaprobados</span></div>
+          <div class="field"><span>Nota mínima aprobatoria</span><b>14</b></div>
+          <div class="field"><span>Archivo</span><b>notas_u1.xlsx</b></div>
+          <div class="warn">Plan de mejora recomendado: los desaprobados superan el 20 %.</div>
+          <div class="blk">Confirmar y guardar</div>
+        </div>
+
+        <div class="scr" data-s="2">
+          <div class="h2s">Generar informe</div><div class="sub">Revisa y exporta</div>
+          <div class="field"><span>Curso</span><b>Apps Móviles</b></div>
+          <div class="field"><span>Unidad</span><b>Unidad 1</b></div>
+          <div class="field"><span>Plantilla</span><b>Informe de unidad</b></div>
+          <div class="field"><span>Formato</span><b>Oficio</b></div>
+          <div class="chips"><span>Word</span><span>Excel</span><span>PDF</span></div>
+          <div class="field"><span>Evidencias adjuntas</span><b>8 fotos</b></div>
+          <div class="blk">Generar y compartir</div>
+        </div>
+
+        <div class="scr" data-s="3">
+          <div class="h2s">Sincronización</div><div class="sub">Tus datos, siempre contigo</div>
+          <div class="field"><span><i class="dot" style="background:var(--ok)"></i>Guardado en el teléfono</span><b>SQLite</b></div>
+          <div class="field"><span><i class="dot" style="background:var(--amber)"></i>Sin conexión</span><b>2 en cola</b></div>
+          <div class="field" style="display:block"><span><i class="dot" style="background:var(--blue)"></i>Respaldando en la nube</span><div class="prog"><i></i></div></div>
+          <div class="field"><span>Cursos y evidencias</span><b>Al día</b></div>
+          <div class="field"><span>Fotos de evidencias</span><b>Subiendo</b></div>
+          <div class="blk">Sincronizar ahora</div>
+        </div>
+
+      </div></div></div>
+
+      <div class="steps">
+        <article class="step on" data-i="0">
+          <h3>Todos tus cursos en una sola lista.</h3>
+          <p>Crea cada curso con su ciclo, semestre y código. Dentro de cada uno trabajas por Unidad 1, 2 y 3, y guardas las evidencias donde corresponden.</p>
+          <ul><li>Busca, edita o elimina cursos en segundos.</li><li>Registra fotos desde la cámara, la galería o un archivo.</li><li>Clasifica cada evidencia por tipo de actividad.</li></ul>
+          <div class="mphone" data-m="0"></div>
+        </article>
+        <article class="step" data-i="1">
+          <h3>Sube las notas y mira el resultado.</h3>
+          <p>Carga un archivo Excel o CSV, elige la columna y la nota mínima. Zass calcula el porcentaje de aprobados y desaprobados y lo muestra en un gráfico.</p>
+          <ul><li>Gráfico de pastel, barras o barras segmentadas.</li><li>Aviso de Plan de Mejora cuando los desaprobados llegan al 20 %.</li><li>Si prefieres, ingresa los totales a mano.</li></ul>
+          <div class="mphone" data-m="1"></div>
+        </article>
+        <article class="step" data-i="2">
+          <h3>El informe sale con tu plantilla.</h3>
+          <p>Elige informe de unidad o de fin de ciclo, con formato Oficio o APA 7. Revisa la vista previa y expórtalo para compartirlo desde el mismo celular.</p>
+          <ul><li>Exporta a Word, Excel y PDF.</li><li>Importa una plantilla desde un archivo Word.</li><li>Consulta el historial de informes generados.</li></ul>
+          <div class="mphone" data-m="2"></div>
+        </article>
+        <article class="step" data-i="3">
+          <h3>Trabaja sin señal. Respalda cuando vuelva.</h3>
+          <p>Todo se guarda primero en el teléfono. Con conexión, Zass sincroniza tus cursos y fotos en la nube, y los borrados pendientes esperan su turno.</p>
+          <ul><li>Cambias de celular y recuperas tus datos al iniciar sesión.</li><li>Nada se pierde si se corta el internet a mitad de tarea.</li></ul>
+          <div class="mphone" data-m="3"></div>
+        </article>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- ==================== 1. HEADER / NAVEGACIÓN ==================== -->
-  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200 transition-all duration-300 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Identidad Institucional / Logotipo -->
-        <a href="#inicio" class="flex items-center gap-3.5 group">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-navy to-brand-cyan flex items-center justify-center text-white shadow-md shadow-brand-navy/20 group-hover:scale-105 transition-transform duration-200">
-            <i class="fa-solid fa-shield-halved text-2xl"></i>
-          </div>
-          <div class="flex flex-col">
-            <span class="text-lg md:text-xl font-extrabold tracking-tight text-brand-navy group-hover:text-brand-cyan transition-colors">
-              EESPP CAVMA
-            </span>
-            <span class="text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Mesa de Ayuda e Integración GLPI
-            </span>
-          </div>
-        </a>
-
-        <!-- Menú de Navegación Desktop -->
-        <nav class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-700">
-          <a href="#inicio" class="px-3.5 py-2 rounded-lg text-brand-navy font-semibold hover:bg-slate-100 hover:text-brand-cyan transition-colors">
-            Inicio
-          </a>
-          <a href="#tramites" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
-            Trámites Académicos
-          </a>
-          <a href="#aula-virtual" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
-            Aula Virtual
-          </a>
-          <a href="#base-conocimiento" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
-            Base de Conocimiento
-          </a>
-          <a href="#soporte-tecnico" class="px-3.5 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-navy transition-colors">
-            Soporte Técnico
-          </a>
-        </nav>
-
-        <!-- Botón de Acción Directa & Botón Hamburguesa Móvil -->
-        <div class="flex items-center gap-3">
-          <button onclick="triggerBotpressChat()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-navy to-brand-cyan text-white text-sm font-semibold shadow-md hover:shadow-lg hover:from-brand-navyDark hover:to-brand-cyanHover transition-all transform active:scale-95">
-            <i class="fa-solid fa-comments"></i>
-            <span>Asistente Virtual</span>
-          </button>
-
-          <!-- Toggle Menú Móvil -->
-          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg text-slate-600 hover:text-brand-navy hover:bg-slate-100 transition-colors focus:outline-none">
-            <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
-          </button>
-        </div>
-
-      </div>
+<section class="sec" id="incluye">
+  <div class="wrap">
+    <h2 class="disp">Todo lo que trae la app.</h2>
+    <div class="ledger">
+      <div class="lrow"><h3>Gestión de cursos y unidades</h3><p>Agrega, edita y elimina los cursos que dictas. Cada uno se organiza en tres unidades y elige en cuál trabajas.</p></div>
+      <div class="lrow"><h3>Evidencias con cámara y archivos</h3><p>Fotos comprimidas automáticamente para que pesen menos, y archivos PDF o imágenes adjuntos a cada actividad.</p></div>
+      <div class="lrow"><h3>Actividades extracurriculares</h3><p>Una pestaña propia para jurados, charlas y campañas, con búsqueda y filtro por unidad.</p></div>
+      <div class="lrow"><h3>Plantillas del informe</h3><p>Catálogo de informe de unidad y de fin de ciclo, plantillas personalizadas y carga desde Word.</p></div>
+      <div class="lrow"><h3>Cuenta segura</h3><p>Registro, inicio de sesión y recuperación de contraseña por correo. La contraseña se guarda cifrada y la sesión en el almacén seguro del teléfono.</p></div>
+      <div class="lrow"><h3>Modo claro y oscuro</h3><p>La app sigue el tema de tu teléfono o el que elijas desde el menú.</p></div>
     </div>
+  </div>
+</section>
 
-    <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#inicio" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-semibold text-brand-navy bg-brand-cyanLight/30">
-        <i class="fa-solid fa-house text-brand-cyan"></i> Inicio
-      </a>
-      <a href="#tramites" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
-        <i class="fa-solid fa-file-invoice text-brand-cyan"></i> Trámites Académicos
-      </a>
-      <a href="#aula-virtual" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
-        <i class="fa-solid fa-chalkboard-user text-brand-cyan"></i> Aula Virtual
-      </a>
-      <a href="#base-conocimiento" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
-        <i class="fa-solid fa-book-bookmark text-brand-cyan"></i> Base de Conocimiento
-      </a>
-      <a href="#soporte-tecnico" class="mobile-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">
-        <i class="fa-solid fa-headset text-brand-cyan"></i> Soporte Técnico
-      </a>
-      <div class="pt-3 border-t border-slate-100">
-        <button onclick="triggerBotpressChat()" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white font-semibold shadow-md active:bg-brand-navyDark">
-          <i class="fa-solid fa-comment-dots text-brand-cyan"></i>
-          <span>Abrir Asistente Botpress</span>
-        </button>
-      </div>
+<section class="sec inst" id="instalar">
+  <div class="wrap">
+    <h2 class="disp">Instálala en tres pasos.</h2>
+    <div class="isteps">
+      <div class="is"><span class="n">1</span><h3>Descarga el APK</h3><p>Pulsa el botón de descarga desde tu celular Android. Se abre la página de la compilación; ahí baja el archivo.</p></div>
+      <div class="is"><span class="n">2</span><h3>Permite la instalación</h3><p>Si Android lo pide, autoriza instalar apps desde tu navegador o gestor de archivos y abre el APK.</p></div>
+      <div class="is"><span class="n">3</span><h3>Crea tu cuenta docente</h3><p>Abre Zass, toca «Crear cuenta», completa el registro en tres pasos y empieza con tu primer curso.</p></div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- ==================== 2. SECCIÓN HERO (BIENVENIDA) ==================== -->
-  <section id="inicio" class="relative overflow-hidden hero-gradient text-white py-16 md:py-24 lg:py-28">
-    <!-- Patrón geométrico de fondo decorativo -->
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0EA5E9_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
-    <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+<section class="final">
+  <div class="wrap">
+    <h2 class="disp">Deja de armar informes a mano.</h2>
+    <span class="mag"><a class="btn dl" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      Descargar Zass</a></span>
+  </div>
+</section>
+</main>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Contenido textual Hero -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          
-          <!-- Badge Estado / Institución -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-medium text-cyan-200">
-            <span class="flex h-2 w-2 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
-            </span>
-            <span>Mesa de Ayuda Digital &bull; EESPP "César Abraham Vallejo Mendoza"</span>
-          </div>
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--txt)">Zass (DocuDocente)</strong><br>Proyecto de la Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas. Bagua, Perú.</p>
+    <p>Jhefferson Leon Chupillon, Cristian Trigoso Santillan, Donald Mosqueda Vallejos, Jeferson Vela Chappa y Geysen Jhosmel Villa Gomez.<br>© <span id="yr">2026</span></p>
+  </div>
+</footer>
 
-          <!-- Título Principal -->
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
-            Portal de Atención y <br class="hidden sm:inline">
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-sky-300 to-white">
-              Soporte Estudiantil
-            </span>
-          </h1>
+<script>
+(function(){
+  /* Enlace de descarga: se cambia aquí y se aplica a todos los botones */
+  var DOWNLOAD_URL = "https://expo.dev/accounts/cristiants/projects/DocuDocente-App/builds/faa1a68e-c575-4798-aad0-7e75c9a725a6";
+  document.querySelectorAll('.dl').forEach(function(a){ a.href = DOWNLOAD_URL; });
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-          <!-- Subtítulo -->
-          <p class="text-base sm:text-lg md:text-xl text-slate-200 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Resuelve tus consultas académicas o genera tickets de soporte en tiempo real con nuestro asistente virtual conectado a GLPI.
-          </p>
+  var hero = document.getElementById('heroScr');
+  hero.innerHTML = document.querySelector('#stage .scr').innerHTML;
 
-          <!-- Botones CTA y Acciones -->
-          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            
-            <!-- Botón CTA Requerido -->
-            <button onclick="triggerBotpressChat()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand-cyan hover:bg-brand-cyanHover text-white text-base font-bold shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-              <i class="fa-solid fa-comments text-lg animate-pulse-subtle"></i>
-              <span>Iniciar Chat de Soporte</span>
-            </button>
+  var header = document.getElementById('top'), bar = document.getElementById('progress');
+  function onScroll(){
+    header.classList.toggle('solid', window.scrollY > 20);
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-            <!-- Botón Secundario GLPI -->
-            <a href="#accesos-rapidos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-base font-semibold border border-white/20 backdrop-blur-md transition-all duration-200">
-              <i class="fa-solid fa-magnifying-glass text-sm"></i>
-              <span>Consultar Servicios</span>
-            </a>
+  /* Sticky scroll: el paso visible cambia la pantalla del teléfono fijo */
+  var screens = document.querySelectorAll('#stage .scr'), steps = document.querySelectorAll('.step');
+  function show(i){
+    screens.forEach(function(s){ s.classList.toggle('on', +s.dataset.s === i); });
+    steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.i === i); });
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) show(+e.target.dataset.i); });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    steps.forEach(function(s){ io.observe(s); });
+  }
 
-          </div>
+  /* Teléfonos en línea para pantallas pequeñas */
+  document.querySelectorAll('.mphone').forEach(function(m){
+    var src = document.querySelector('#stage .scr[data-s="'+m.dataset.m+'"]');
+    m.innerHTML = '<div class="ph"><div class="scrn"><div class="scr on">'+src.innerHTML+'</div></div></div>';
+  });
 
-          <!-- Métricas de Confianza / Disponibilidad -->
-          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
-            <div class="text-center lg:text-left">
-              <div class="text-2xl md:text-3xl font-extrabold text-white">24/7</div>
-              <div class="text-xs text-slate-300">Atención Virtual</div>
-            </div>
-            <div class="text-center lg:text-left">
-              <div class="text-2xl md:text-3xl font-extrabold text-brand-cyan">GLPI</div>
-              <div class="text-xs text-slate-300">Gestión de Tickets</div>
-            </div>
-            <div class="text-center lg:text-left">
-              <div class="text-2xl md:text-3xl font-extrabold text-emerald-400">100%</div>
-              <div class="text-xs text-slate-300">Digital y Seguro</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Tarjeta Interactiva / Visualizador en Hero -->
-        <div class="lg:col-span-5 hidden lg:block">
-          <div class="relative mx-auto max-w-md">
-            
-            <!-- Tarjeta flotante simulando ticket y bot -->
-            <div class="rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-6 shadow-2xl text-white space-y-5">
-              
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-brand-cyan flex items-center justify-center text-white font-bold">
-                    <i class="fa-solid fa-robot"></i>
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-sm">Asistente Virtual CAVMA</h3>
-                    <p class="text-xs text-cyan-200 flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Conectado a Mesa GLPI
-                    </p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-white/15 text-white">
-                  v5.0 Webchat
-                </span>
-              </div>
-
-              <!-- Simulación de conversación -->
-              <div class="space-y-3 text-xs">
-                <div class="bg-white/15 p-3 rounded-2xl rounded-tl-sm max-w-[85%] text-slate-100">
-                  👋 ¡Hola! Soy el asistente oficial del portal estudiantil de la EESPP CAVMA. ¿En qué podemos ayudarte hoy?
-                </div>
-                <div class="bg-brand-cyan/40 border border-brand-cyan/30 p-3 rounded-2xl rounded-tr-sm ml-auto max-w-[85%] text-right text-white">
-                  Necesito restablecer mi contraseña del Aula Virtual y consultar mi ticket.
-                </div>
-                <div class="bg-white/15 p-3 rounded-2xl rounded-tl-sm max-w-[85%] text-slate-100 flex items-center gap-2">
-                  <i class="fa-solid fa-ticket text-brand-cyan"></i>
-                  <span>Generando ticket en el sistema GLPI en tiempo real...</span>
-                </div>
-              </div>
-
-              <!-- Mini botón trigger dentro de la tarjeta -->
-              <button onclick="triggerBotpressChat()" class="w-full py-3 px-4 rounded-xl bg-white text-brand-navy font-bold text-xs uppercase tracking-wider hover:bg-slate-100 flex items-center justify-center gap-2 transition-colors">
-                <i class="fa-solid fa-paper-plane text-brand-cyan"></i> Probar en vivo
-              </button>
-
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. TARJETAS DE ACCESOS RÁPIDOS ==================== -->
-  <section id="accesos-rapidos" class="py-16 md:py-24 bg-brand-bgLight">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Encabezado de la sección -->
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-cyan bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
-          Atención Inmediata
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
-          Accesos Rápidos de Autoayuda
-        </h2>
-        <p class="mt-3 text-base text-slate-600 font-body">
-          Selecciona el servicio que requieres para gestionar tus trámites, resolver incidencias técnicas o consultar normativas vigentes.
-        </p>
-      </div>
-
-      <!-- GRID DE 4 COLUMNAS REQUERIDO -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-        
-        <!-- Tarjeta 1: Restablecimiento de Contraseñas -->
-        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
-              <i class="fa-solid fa-key"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
-              Restablecimiento de Contraseñas
-            </h3>
-            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
-              Recupera o actualiza el acceso a tu cuenta del Aula Virtual institucional y correo electrónico corporativo.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100">
-            <button onclick="triggerBotpressChat('Restablecer contraseña')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
-              <span>Recuperar acceso</span>
-              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tarjeta 2: Consultas de Horarios y Aulas -->
-        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-              <i class="fa-solid fa-calendar-days"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
-              Consultas de Horarios y Aulas
-            </h3>
-            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
-              Verifica los horarios de clases por especialidad, distribución de pabellones, aulas físicas y enlaces de sesiones virtuales.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100">
-            <button onclick="triggerBotpressChat('Consultar horarios y aulas')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
-              <span>Ver distribución</span>
-              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tarjeta 3: Seguimiento de Tickets de Soporte GLPI -->
-        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
-              <i class="fa-solid fa-ticket-simple"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
-              Seguimiento de Tickets GLPI
-            </h3>
-            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
-              Monitorea en tiempo real el progreso de tus solicitudes, incidencias técnicas y tickets reportados a la mesa de ayuda.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100">
-            <button onclick="triggerBotpressChat('Estado de mi ticket GLPI')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
-              <span>Rastrear ticket</span>
-              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tarjeta 4: Reglamento y Guías Académicas -->
-        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-custom hover:shadow-custom-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
-              <i class="fa-solid fa-book-open-reader"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-navy transition-colors mb-2.5">
-              Reglamento y Guías
-            </h3>
-            <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
-              Descarga directivas institucionales, manual del estudiante, procesos de matrícula y guías de uso de herramientas digitales.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100">
-            <button onclick="triggerBotpressChat('Reglamento y guías')" class="w-full inline-flex items-center justify-between text-sm font-semibold text-brand-cyan group-hover:text-brand-cyanHover">
-              <span>Explorar guías</span>
-              <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== SECCIÓN: CÓMO FUNCIONA LA INTEGRACIÓN GLPI ==================== -->
-  <section id="soporte-tecnico" class="py-16 bg-white border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-navy bg-slate-100 px-3 py-1 rounded-full">
-            Ecosistema Tecnológico
-          </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
-            Gestión Inteligente de Incidencias con GLPI
-          </h2>
-          <p class="mt-4 text-base text-slate-600 font-body leading-relaxed">
-            Nuestro portal unifica el poder de un asistente virtual conversacional con la robustez del sistema de Mesa de Ayuda <strong>GLPI (Gestionnaire Libre de Parc Informatique)</strong>, garantizando que cada solicitud reciba atención formal y trazable.
-          </p>
-
-          <div class="mt-8 space-y-4">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-sky-100 text-brand-cyan flex items-center justify-center shrink-0 font-bold">
-                1
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900">Interactúa con el Asistente</h4>
-                <p class="text-sm text-slate-600 font-body">Inicia una conversación para resolver dudas frecuentes al instante mediante inteligencia artificial.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-navy flex items-center justify-center shrink-0 font-bold">
-                2
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900">Creación Automática de Tickets</h4>
-                <p class="text-sm text-slate-600 font-body">Si el caso requiere intervención humana, se genera un ticket oficial en GLPI con tu código de estudiante.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 font-bold">
-                3
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900">Resolución y Notificación</h4>
-                <p class="text-sm text-slate-600 font-body">El equipo de soporte atiende tu solicitud y recibes actualizaciones sobre el estado de tu caso.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-8">
-            <button onclick="triggerBotpressChat()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navyDark transition-colors">
-              <i class="fa-solid fa-headset text-brand-cyan"></i>
-              <span>Contactar con la Mesa Técnica</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ilustración de Integración / Estado de Servicios -->
-        <div class="bg-brand-bgLight p-8 rounded-3xl border border-slate-200">
-          <div class="flex items-center justify-between mb-6">
-            <h3 class="font-bold text-brand-navy text-lg">Estado de Infraestructura Digital</h3>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Operativo
-            </span>
-          </div>
-
-          <div class="space-y-4">
-            
-            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <i class="fa-solid fa-server text-brand-cyan text-xl"></i>
-                <div>
-                  <h5 class="text-sm font-bold text-slate-900">Servidor GLPI Helpdesk</h5>
-                  <p class="text-xs text-slate-500">Mesa de partes virtual y tickets TI</p>
-                </div>
-              </div>
-              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
-            </div>
-
-            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <i class="fa-solid fa-graduation-cap text-brand-navy text-xl"></i>
-                <div>
-                  <h5 class="text-sm font-bold text-slate-900">Aula Virtual (Moodle / LMS)</h5>
-                  <p class="text-xs text-slate-500">Acceso a cursos y evaluaciones</p>
-                </div>
-              </div>
-              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
-            </div>
-
-            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <i class="fa-solid fa-envelope text-indigo-500 text-xl"></i>
-                <div>
-                  <h5 class="text-sm font-bold text-slate-900">Correo Institucional CAVMA</h5>
-                  <p class="text-xs text-slate-500">Cuentas @eesppvallejomendoza.edu.pe</p>
-                </div>
-              </div>
-              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Normal</span>
-            </div>
-
-            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <i class="fa-solid fa-comments text-amber-500 text-xl"></i>
-                <div>
-                  <h5 class="text-sm font-bold text-slate-900">Asistente Botpress Cloud</h5>
-                  <p class="text-xs text-slate-500">Atención automatizada 24 horas</p>
-                </div>
-              </div>
-              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Activo</span>
-            </div>
-
-          </div>
-
-          <p class="mt-5 text-xs text-slate-400 text-center">
-            Última verificación de sincronización de servicios: En tiempo real.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== SECCIÓN: BASE DE CONOCIMIENTO / PREGUNTAS FRECUENTES ==================== -->
-  <section id="base-conocimiento" class="py-16 md:py-24 bg-brand-bgLight">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center mb-12">
-        <span class="text-xs md:text-sm font-bold uppercase tracking-widest text-brand-cyan bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">
-          Base de Conocimiento
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy tracking-tight">
-          Preguntas Frecuentes
-        </h2>
-        <p class="mt-2 text-slate-600 text-base font-body">
-          Encuentra respuestas rápidas a las consultas más habituales de la comunidad educativa.
-        </p>
-      </div>
-
-      <!-- Acordeón de FAQs -->
-      <div class="space-y-4">
-        
-        <!-- FAQ 1 -->
-        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" open>
-          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
-            <span class="flex items-center gap-3">
-              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
-              ¿Cómo ingreso por primera vez a mi Aula Virtual o correo institucional?
-            </span>
-            <span class="transition-transform group-open:rotate-180 text-slate-400">
-              <i class="fa-solid fa-chevron-down text-sm"></i>
-            </span>
-          </summary>
-          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
-            Tu usuario institucional corresponde a tu código de matrícula o DNI asignado por la institución, seguido del dominio oficial. La clave temporal es enviada a tu correo personal registrado durante el proceso de admisión. Si no la recibiste, puedes usar la opción de <strong>Restablecimiento de Contraseñas</strong> o escribir al asistente virtual para que genere tu ticket en GLPI.
-          </div>
-        </details>
-
-        <!-- FAQ 2 -->
-        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
-            <span class="flex items-center gap-3">
-              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
-              ¿Cómo puedo realizar seguimiento a un ticket de soporte registrado en GLPI?
-            </span>
-            <span class="transition-transform group-open:rotate-180 text-slate-400">
-              <i class="fa-solid fa-chevron-down text-sm"></i>
-            </span>
-          </summary>
-          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
-            Cada vez que registras una solicitud mediante el asistente o el formulario de soporte, se genera un <strong>Número de Ticket (ID)</strong>. Puedes consultar el estado en la tarjeta de <em>Seguimiento de Tickets GLPI</em> o simplemente indicándole al chatbot tu número de caso o DNI.
-          </div>
-        </details>
-
-        <!-- FAQ 3 -->
-        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
-            <span class="flex items-center gap-3">
-              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
-              ¿Cuáles son los plazos habituales de respuesta para trámites académicos?
-            </span>
-            <span class="transition-transform group-open:rotate-180 text-slate-400">
-              <i class="fa-solid fa-chevron-down text-sm"></i>
-            </span>
-          </summary>
-          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
-            Las consultas informativas son resueltas de inmediato por el asistente digital. Los trámites académicos formales (constancias, convalidaciones, rectificación de matrícula) tienen un tiempo de atención de entre 24 a 72 horas hábiles a través de la secretaría académica y la mesa de soporte.
-          </div>
-        </details>
-
-        <!-- FAQ 4 -->
-        <details class="group bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-slate-800 hover:text-brand-navy transition-colors list-none">
-            <span class="flex items-center gap-3">
-              <i class="fa-regular fa-circle-question text-brand-cyan"></i>
-              ¿Qué debo hacer si no puedo visualizar mis cursos en el Aula Virtual?
-            </span>
-            <span class="transition-transform group-open:rotate-180 text-slate-400">
-              <i class="fa-solid fa-chevron-down text-sm"></i>
-            </span>
-          </summary>
-          <div class="px-5 pb-5 text-sm text-slate-600 font-body leading-relaxed border-t border-slate-100 pt-3">
-            Verifica primero si tu matrícula se encuentra debidamente ratificada en el sistema académico. Si ya está confirmada y persiste el inconveniente, abre el chat de soporte para sincronizar tu usuario con la base de datos de GLPI y el administrador de plataforma habilitará tus asignaturas.
-          </div>
-        </details>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== BANNER CTA DE SOPORTE ==================== -->
-  <section class="py-12 bg-gradient-to-r from-brand-navy to-brand-navyDark text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <h3 class="text-2xl font-bold tracking-tight">¿Tienes un caso urgente que reportar?</h3>
-        <p class="text-slate-300 text-sm mt-1">El asistente virtual está en línea listo para atenderte y generar tu ticket GLPI de inmediato.</p>
-      </div>
-      <button onclick="triggerBotpressChat()" class="px-7 py-3.5 rounded-xl bg-brand-cyan hover:bg-brand-cyanHover text-white font-bold text-sm shadow-lg hover:shadow-cyan-500/40 transition-all shrink-0">
-        <i class="fa-solid fa-bolt mr-2"></i> Abrir Asistente Ahora
-      </button>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER INSTITUCIONAL ==================== -->
-  <footer id="contacto" class="bg-slate-900 text-slate-400 text-sm border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        
-        <!-- Columna 1: Datos Institucionales -->
-        <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center text-brand-cyan font-bold text-lg border border-brand-cyan/30">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <div>
-              <div class="font-extrabold text-white text-base">EESPP CAVMA</div>
-              <div class="text-[11px] text-slate-400 uppercase">Educación Superior Pedagógica</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Escuela de Educación Superior Pedagógica Pública "César Abraham Vallejo Mendoza". Formando docentes líderes, innovadores y con vocación transformadora.
-          </p>
-        </div>
-
-        <!-- Columna 2: Enlaces Rápidos -->
-        <div class="space-y-3">
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Enlaces del Portal</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="#inicio" class="hover:text-brand-cyan transition-colors">Inicio</a></li>
-            <li><a href="#tramites" class="hover:text-brand-cyan transition-colors">Trámites Académicos</a></li>
-            <li><a href="#aula-virtual" class="hover:text-brand-cyan transition-colors">Aula Virtual</a></li>
-            <li><a href="#base-conocimiento" class="hover:text-brand-cyan transition-colors">Base de Conocimiento</a></li>
-            <li><a href="#soporte-tecnico" class="hover:text-brand-cyan transition-colors">Mesa de Ayuda GLPI</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna 3: Servicios Estudiantiles -->
-        <div class="space-y-3">
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Servicios y Soporte</h4>
-          <ul class="space-y-2 text-xs">
-            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Restablecer Contraseña</a></li>
-            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Consultar Horarios</a></li>
-            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Seguimiento de Tickets</a></li>
-            <li><a href="#accesos-rapidos" class="hover:text-brand-cyan transition-colors">Reglamentos Académicos</a></li>
-            <li><a href="javascript:void(0)" onclick="triggerBotpressChat()" class="text-brand-cyan hover:underline font-semibold">Iniciar Chatbot GLPI</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna 4: Contacto y Ubicación -->
-        <div class="space-y-3">
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Contacto & Mesa de Ayuda</h4>
-          <div class="space-y-2.5 text-xs text-slate-400">
-            <p class="flex items-start gap-2">
-              <i class="fa-solid fa-location-dot text-brand-cyan mt-0.5"></i>
-              <span>Sede Central Institucional, La Libertad, Perú.</span>
-            </p>
-            <p class="flex items-center gap-2">
-              <i class="fa-solid fa-envelope text-brand-cyan"></i>
-              <span>soporte@eesppvallejomendoza.edu.pe</span>
-            </p>
-            <p class="flex items-center gap-2">
-              <i class="fa-solid fa-headset text-brand-cyan"></i>
-              <span>Mesa GLPI: Lun - Vie 8:00 AM - 6:00 PM</span>
-            </p>
-            <p class="flex items-center gap-2 text-emerald-400 font-semibold pt-1">
-              <i class="fa-solid fa-circle-check"></i>
-              <span>Chatbot 24/7 Disponible</span>
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-        <p>&copy; 2026 EESPP "César Abraham Vallejo Mendoza". Todos los derechos reservados.</p>
-        <p class="flex items-center gap-2">
-          <span>Integración Oficial Mesa de Ayuda GLPI & Botpress</span>
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- SCRIPT PARA INTERACCIÓN UI (Menú móvil y apertura del widget Botpress) -->
-  <script>
-    // Menú móvil toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        if (isHidden) {
-          menuIcon.classList.replace('fa-xmark', 'fa-bars');
-        } else {
-          menuIcon.classList.replace('fa-bars', 'fa-xmark');
+  /* Botón magnético */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.mag').forEach(function(w){
+      var b = w.firstElementChild, R = 90, S = .35;
+      addEventListener('mousemove', function(e){
+        var r = w.getBoundingClientRect(),
+            dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2),
+            near = Math.abs(dx) < r.width/2 + R && Math.abs(dy) < r.height/2 + R;
+        if (near){
+          b.style.transition = 'transform .15s ease-out, background .2s, box-shadow .3s';
+          b.style.transform = 'translate('+dx*S+'px,'+dy*S+'px)';
+        } else if (b.style.transform){
+          b.style.transition = 'transform .6s cubic-bezier(.2,1.6,.4,1), background .2s, box-shadow .3s';
+          b.style.transform = '';
         }
-      });
-
-      // Cerrar menú al hacer clic en cualquier enlace
-      document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuIcon.classList.replace('fa-xmark', 'fa-bars');
-        });
-      });
-    }
-
-    // Función para invocar el chat de Botpress desde botones CTA
-    function triggerBotpressChat(initialMessage) {
-      try {
-        if (window.botpress && typeof window.botpress.open === 'function') {
-          window.botpress.open();
-          if (initialMessage && typeof window.botpress.sendMessage === 'function') {
-            window.botpress.sendMessage(initialMessage);
-          }
-        } else {
-          // Si el widget aún está cargando o es inyectado por iframe, buscamos el disparador
-          const botpressTrigger = document.querySelector('.bp-widget-widget, [aria-label="Open Webchat"], #bp-webchat-container, iframe[id*="bp"]');
-          if (botpressTrigger) {
-            botpressTrigger.click();
-          } else {
-            console.info("El widget interactivo de Botpress se está inicializando...");
-          }
-        }
-      } catch (e) {
-        console.warn("Apertura de Botpress asistida:", e);
-      }
-    }
-  </script>
-
-  <!-- ==================== 5. INTEGRACIÓN DEL CHATBOT (OBLIGATORIO) ==================== -->
-  <!-- Integración Botpress Webchat -->
-  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-  <script src="https://files.bpcontent.cloud/2026/09/20/04/20260920044037-UUV16TPH.js" defer></script>
+      }, {passive:true});
+    });
+    /* Resplandor que sigue al cursor en el inicio */
+    var h = document.querySelector('.hero');
+    h.addEventListener('mousemove', function(e){
+      var r = h.getBoundingClientRect();
+      h.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      h.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+})();
+</script>
 </body>
 </html>
